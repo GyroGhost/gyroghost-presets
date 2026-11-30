@@ -6,8 +6,8 @@
 #$ AUTHOR: GyroGhost
 #$ DISCUSSION: https://github.com/GyroGhost/gyroghost-presets
 #$ DESCRIPTION: One-click starter setup for your first 5 inch quad.
-#$ DESCRIPTION: Sets up switches, calm rates, safe failsafe, arming safety and lost-quad beeps.
-#$ DESCRIPTION: It does NOT touch your tune, filters, motors, receiver or OSD.
+#$ DESCRIPTION: Sets up switches, calm rates, a simple OSD, safe failsafe, easy turtle and lost-quad beeps.
+#$ DESCRIPTION: It does NOT touch your tune, filters, motors or receiver.
 #$ DESCRIPTION: <br>
 #$ DESCRIPTION: SWITCH LAYOUT (common RadioMaster layout, channel order AETR):
 #$ DESCRIPTION: CH5 / AUX1 (SA) = ARM, switch up/high
@@ -122,9 +122,55 @@
     set failsafe_delay = 15
 #$ OPTION END
 
-#$ OPTION BEGIN (CHECKED): Arm only when level (max 25 deg tilt)
-    set small_angle = 25
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Max ARM angle
+    #$ OPTION BEGIN (CHECKED): ARM at any angle (180 deg)
+        set small_angle = 180
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): ARM only when level (25 deg)
+        set small_angle = 25
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+# ---------- Turtle ----------
+#$ OPTION BEGIN (UNCHECKED): Easy turtle - smooth flip + auto re-arm (fly away right after flipping)
+    set crashflip_rate = 30
+    set crashflip_auto_rearm = ON
 #$ OPTION END
+
+# ---------- Crash recovery (current PID profile) ----------
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) Crash recovery
+    #$ OPTION BEGIN (CHECKED): Crash recovery - OFF
+        set crash_recovery = OFF
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Crash recovery - ON (levels the quad after hitting something)
+        set crash_recovery = ON
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): Crash recovery - DISARM (motors stop on a hard crash)
+        set crash_recovery = DISARM
+    #$ OPTION END
+#$ OPTION_GROUP END
+
+# ---------- OSD ----------
+#$ OPTION_GROUP BEGIN: (EXCLUSIVE) OSD (link quality, flight mode, flight time, warnings, battery)
+    #$ OPTION BEGIN (CHECKED): OSD - beginner layout, Analog
+        set osd_link_quality_pos = 2081
+        set osd_flymode_pos = 2093
+        set osd_tim_2_pos = 2103
+        set osd_warnings_pos = 2377
+        set osd_avg_cell_voltage_pos = 2433
+        set osd_mah_drawn_pos = 2455
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): OSD - beginner layout, HD (DJI / Walksnail / HDZero)
+        set osd_link_quality_pos = 2081
+        set osd_flymode_pos = 2104
+        set osd_tim_2_pos = 3118
+        set osd_warnings_pos = 2547
+        set osd_avg_cell_voltage_pos = 2625
+        set osd_mah_drawn_pos = 3662
+    #$ OPTION END
+    #$ OPTION BEGIN (UNCHECKED): OSD - don't change my OSD
+    #$ OPTION END
+#$ OPTION_GROUP END
 
 # ---------- Beeps ----------
 #$ OPTION BEGIN (CHECKED): Buzzer - signal lost, low battery, beeper switch
@@ -133,6 +179,7 @@
     beeper BAT_LOW
     beeper BAT_CRIT_LOW
     beeper RX_SET
+    beeper -ON_USB
 #$ OPTION END
 
 #$ OPTION BEGIN (CHECKED): Motor beeps (DShot beacon) - for quads without a buzzer

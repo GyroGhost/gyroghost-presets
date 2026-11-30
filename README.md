@@ -16,14 +16,17 @@ Every part is a checkbox, so you can turn off anything you don't want.
   - CH6 / AUX2 (SB, 3-pos) = ANGLE / HORIZON / ACRO
   - CH7 / AUX3 (SC) = BEEPER
   - CH8 / AUX4 (SD) = TURTLE (flip over after crash)
+- **Simple OSD** for Analog or HD: link quality, flight mode, flight time, warnings, battery voltage (+ mAh on the 5")
+- **Easy turtle**: smooth flip and auto re-arm, so you can fly away right after flipping (on by default for the Whoop)
+- **Crash recovery**: OFF, ON (levels the quad after hitting something) or DISARM (motors stop on a hard crash). ON by default for the Whoop
 - **Calm rates**, two levels: Calm and Normal
 - **Throttle limit** at 80% or 70% (optional, for your first flights)
 - **Gentle ANGLE mode**: max tilt 45° (optional)
 - **Safe failsafe**: motors stop if the signal is lost (DROP)
-- **Arm only when level**: max tilt 25°
+- **ARM angle**: arm at any angle (180°), or only when level (25°)
 - **Beeps** when the signal is lost or the battery is low, plus motor beeps (DShot beacon) for quads without a buzzer
 
-It does **not** touch your tune, filters, motors, receiver or OSD.
+It does **not** touch your tune, filters, motors or receiver.
 
 > **Not on a RadioMaster?** Your switches might be on different channels. After applying, open the **Modes** tab, flip each switch and make sure the yellow marker moves into the range.
 > **ELRS:** ARM has to stay on CH5 / AUX1.

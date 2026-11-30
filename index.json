@@ -169,7 +169,7 @@
   "presets": [
     {
       "fullPath": "presets/2026.12/other/gyroghost_beginner_5inch.txt",
-      "hash": "04962ff5b321f09abc58ec881ac7f3ce8501c46b4a963bf8d512da9df4e4e886",
+      "hash": "17f54d1701c21933a9b50e19580acd896ba825e33f6cf4f6003bd4ac4e70fb7f",
       "title": "GyroGhost - Beginner Safe Start (5 inch)",
       "firmware_version": [
         "2026.12"
@@ -200,7 +200,7 @@
     },
     {
       "fullPath": "presets/2026.12/other/gyroghost_beginner_whoop.txt",
-      "hash": "2bc2be597be4cba03c8d34808a2c9849bce4af2d17f25b759b044a951b3b89f3",
+      "hash": "4cc2b9cdb08a115d3a1e1b6dc766d3016d8e94b42562ec07240b295a38d83a16",
       "title": "GyroGhost - Beginner Safe Start (Whoop)",
       "firmware_version": [
         "2026.12"
