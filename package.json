@@ -1,0 +1,18 @@
+{
+  "name": "gyroghost-presets",
+  "productName": "GyroGhost Betaflight Presets",
+  "description": "Beginner-friendly Betaflight presets by GyroGhost",
+  "scripts": {
+    "index": "node indexer/indexer.js",
+    "verify": "node indexer/check.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "github.com/GyroGhost/gyroghost-presets"
+  },
+  "author": "GyroGhost",
+  "license": "GPL-3.0",
+  "engines": {
+    "node": ">=10.x"
+  }
+}
